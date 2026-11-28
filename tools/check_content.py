@@ -238,8 +238,11 @@ def games_release(d):
 
 def doctor(d):
     """the 4.3.7+ offer of «فحص تلفزيونك» (sa.urtv.doctor): on/off and the Downloader code the card shows; off or no code = no card"""
-    if set(d) - {"v", "on", "code"}:
-        bad("doctor", "only v, on, code")
+    if set(d) - {"v", "on", "code", "endpoint"}:
+        bad("doctor", "only v, on, code, endpoint")
+    e = d.get("endpoint")
+    if e is not None and not (isinstance(e, str) and re.fullmatch(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]{20,200}/exec", e)):
+        bad("doctor.endpoint", f"the doctor web app's URL https://script.google.com/macros/s/…/exec: {e!r}")
     if not isinstance(d.get("on"), bool):
         bad("doctor.on", "true or false")
     c = d.get("code", "")
