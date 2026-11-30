@@ -93,7 +93,7 @@ jobs:
       BACKFILL: ${{ inputs.mode == 'backfill' }}
     steps:
       - uses: actions/checkout@v4
-      - run: tools/inputs.sh assets/shared/teams.json android/app/src/main/java/sa/urtv/screensaver/Prefs.java
+      - run: tools/inputs.sh assets/shared/teams.json assets/shared/tournaments.json android/app/src/main/java/sa/urtv/screensaver/Prefs.java
       - name: The archive so far
         run: mkdir -p dl out && tools/prev.sh football/archive data-archive "" prev
       - name: The live window (exits at once when nothing is live)
