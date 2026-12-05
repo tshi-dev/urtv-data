@@ -1,0 +1,161 @@
+{
+ "v": 1,
+ "updated": "2026-12-05T19:35:07Z",
+ "late": [],
+ "datasets": {
+  "calendar": {
+   "updated": "2026-11-27T17:26:46Z",
+   "v": 1,
+   "count": 1,
+   "bytes": 1691,
+   "writer": null,
+   "last_good_run": null,
+   "run": null,
+   "late_after_h": null,
+   "late": false
+  },
+  "devices": {
+   "updated": "2026-11-16T07:28:36Z",
+   "v": 1,
+   "count": 1,
+   "bytes": 431,
+   "writer": "content.yml",
+   "last_good_run": "2026-11-28T21:34:03Z",
+   "run": "https://github.com/tshi-dev/urtv-data/actions/runs/46192228727",
+   "late_after_h": null,
+   "late": false
+  },
+  "football/archive": {
+   "updated": "2026-12-05T14:56:21Z",
+   "v": 1,
+   "count": 7050,
+   "bytes": 17270768,
+   "writer": "football.yml",
+   "last_good_run": "2026-12-05T14:56:25Z",
+   "run": "https://github.com/tshi-dev/urtv-data/actions/runs/47531781953",
+   "late_after_h": 8,
+   "late": false
+  },
+  "football/catalogue": {
+   "updated": "2026-12-03T05:36:04Z",
+   "v": 1,
+   "count": 3,
+   "bytes": 203344,
+   "writer": "catalogue.yml",
+   "last_good_run": "2026-12-03T05:36:09Z",
+   "run": "https://github.com/tshi-dev/urtv-data/actions/runs/47008487381",
+   "late_after_h": 198,
+   "late": false
+  },
+  "football/leagues": {
+   "updated": "2026-12-05T14:55:25Z",
+   "v": 1,
+   "count": 22,
+   "bytes": 88500,
+   "writer": "football.yml",
+   "last_good_run": "2026-12-05T14:56:25Z",
+   "run": "https://github.com/tshi-dev/urtv-data/actions/runs/47531781953",
+   "late_after_h": 8,
+   "late": false
+  },
+  "games": {
+   "updated": "2026-11-28T12:59:53Z",
+   "v": 1,
+   "count": 7,
+   "bytes": 314068,
+   "writer": "games.yml",
+   "last_good_run": "2026-12-05T13:22:01Z",
+   "run": "https://github.com/tshi-dev/urtv-data/actions/runs/47524594764",
+   "late_after_h": 50,
+   "late": false
+  },
+  "games/quiz": {
+   "updated": "2026-11-28T12:59:53Z",
+   "v": 1,
+   "count": 1,
+   "bytes": 309348,
+   "writer": "games.yml",
+   "last_good_run": "2026-12-05T13:22:01Z",
+   "run": "https://github.com/tshi-dev/urtv-data/actions/runs/47524594764",
+   "late_after_h": 50,
+   "late": false
+  },
+  "markets": {
+   "updated": "2026-12-05T18:54:59Z",
+   "v": 1,
+   "count": 4,
+   "bytes": 194042,
+   "writer": "markets.yml",
+   "last_good_run": "2026-12-05T18:55:04Z",
+   "run": "https://github.com/tshi-dev/urtv-data/actions/runs/47556415491",
+   "late_after_h": 2,
+   "late": false
+  },
+  "notices": {
+   "updated": "2026-11-16T07:28:36Z",
+   "v": 1,
+   "count": 1,
+   "bytes": 28,
+   "writer": "content.yml",
+   "last_good_run": "2026-11-28T21:34:03Z",
+   "run": "https://github.com/tshi-dev/urtv-data/actions/runs/46192228727",
+   "late_after_h": null,
+   "late": false
+  },
+  "photos": {
+   "updated": "2026-11-16T07:29:00Z",
+   "v": 1,
+   "count": 1,
+   "bytes": 2695,
+   "writer": "seed.yml",
+   "last_good_run": "2026-11-16T07:29:05Z",
+   "run": "https://github.com/tshi-dev/urtv-data/actions/runs/43824116758",
+   "late_after_h": null,
+   "late": false
+  },
+  "prayer": {
+   "updated": "2026-11-16T07:28:36Z",
+   "v": 1,
+   "count": 1,
+   "bytes": 32,
+   "writer": "content.yml",
+   "last_good_run": "2026-11-28T21:34:03Z",
+   "run": "https://github.com/tshi-dev/urtv-data/actions/runs/46192228727",
+   "late_after_h": null,
+   "late": false
+  },
+  "release": {
+   "updated": "2026-11-28T21:33:59Z",
+   "v": 1,
+   "count": 2,
+   "bytes": 1420,
+   "writer": null,
+   "last_good_run": null,
+   "run": null,
+   "late_after_h": null,
+   "late": false
+  },
+  "seasonal": {
+   "updated": "2026-11-16T07:28:36Z",
+   "v": 1,
+   "count": 1,
+   "bytes": 26,
+   "writer": "content.yml",
+   "last_good_run": "2026-11-28T21:34:03Z",
+   "run": "https://github.com/tshi-dev/urtv-data/actions/runs/46192228727",
+   "late_after_h": null,
+   "late": false
+  },
+  "stations": {
+   "updated": "2026-12-05T14:35:20Z",
+   "v": 1,
+   "count": 6,
+   "bytes": 50948,
+   "writer": "stations.yml",
+   "last_good_run": "2026-12-05T14:35:24Z",
+   "run": "https://github.com/tshi-dev/urtv-data/actions/runs/47530272229",
+   "late_after_h": 192,
+   "late": false
+  }
+ }
+}
