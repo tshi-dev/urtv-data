@@ -1,0 +1,75 @@
+name: Goals (test)
+
+# The goals and top scorers of the archive's games (.github/tools/football_goals.py), on the test branch only. The result is an artifact and
+# nothing else: no branch is written (contents: read), no other workflow is called. .github/goals-run.txt says what a push runs:
+# «dry» (20 games, their whole answers) or «full» (everything; what is asked is kept in the cache, so the next run goes on from there).
+# The key is the secret THESPORTSDB_KEY: never printed, and the artifact is searched for it before it is given.
+on:
+  push:
+    branches: ['test/44-goals-1']
+    paths: ['.github/goals-run.txt']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goals-test
+  cancel-in-progress: false
+
+jobs:
+  goals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          persist-credentials: false
+      - name: The archive (read only)
+        run: |
+          mkdir -p arch
+          git fetch -q --depth=1 https://github.com/${{ github.repository }} data
+          git archive FETCH_HEAD football/archive/store | tar -x -C arch
+          echo "MODE=$(head -1 .github/goals-run.txt)" >> "$GITHUB_ENV"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830   # v4.3.0
+        with:
+          path: state.json
+          key: goals-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: goals-state-
+      - name: Ask TheSportsDB
+        env:
+          THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
+        run: |
+          if [ "$MODE" = full ]; then
+            python3 -u .github/tools/football_goals.py ask --archive arch/football/archive --state state.json --minutes 325
+          else
+            python3 -u .github/tools/football_goals.py ask --archive arch/football/archive --state state.json --sample 20 --raw out/raw.json --minutes 10
+          fi
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830   # v4.3.0
+        if: always()
+        with:
+          path: state.json
+          key: goals-state-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Arabic names, files
+        if: always()
+        timeout-minutes: 25
+        run: |
+          mkdir -p out
+          if [ "$MODE" = full ]; then
+            timeout 1200 python3 -u .github/tools/football_goals.py names --state state.json || echo "names not finished"
+            python3 -u .github/tools/football_goals.py build --archive arch/football/archive --state state.json --out out/goals --report out/report.json
+          fi
+          cp state.json out/
+      - name: The key is not in it
+        id: clean
+        if: always()
+        env:
+          THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
+        run: |
+          test -n "$THESPORTSDB_KEY"
+          if grep -rqF -- "$THESPORTSDB_KEY" out; then echo "the key is in the output: no artifact"; exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
+        if: always() && steps.clean.outcome == 'success'
+        with:
+          name: goals-${{ github.run_id }}
+          path: out
+          retention-days: 14
