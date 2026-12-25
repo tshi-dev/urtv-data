@@ -102,6 +102,13 @@ jobs:
         run: |
           python3 -u .github/tools/match_archive.py live --prev prev --out live.json --note live-note.json | tee live.txt
           if grep -q '^nothing live' live.txt; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+      - name: The past games the source stopped telling about, asked again by id (at most 60; a failure costs nothing)
+        if: env.LIVE != 'true' && env.BACKFILL != 'true'
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
+        run: python3 -u .github/tools/match_archive.py again --prev prev --out again.json
       - name: The leagues' files
         if: steps.live.outputs.skip != 'true'
         run: tools/prev.sh football/leagues data-leagues leagues dl/leagues
@@ -116,7 +123,7 @@ jobs:
         if: steps.live.outputs.skip != 'true'
         run: |
           python3 -u .github/tools/match_archive.py build --leagues dl/leagues --prev prev --out out \
-            ${{ env.LIVE == 'true' && '--live live.json --live-note live-note.json' || '' }} \
+            ${{ env.LIVE == 'true' && '--live live.json --live-note live-note.json' || '--live again.json' }} \
             ${{ env.BACKFILL == 'true' && '--backfill backfill.json --names names.json --backfill-report backfill-report.json' || '' }}
       - name: The goals of the last 3 days' games (only with the paid key; without it, or when it is over, the files stay as they are)
         if: env.LIVE != 'true'

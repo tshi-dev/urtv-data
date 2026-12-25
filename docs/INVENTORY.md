@@ -21,6 +21,10 @@ one gives five rows a game. The past seasons were read once (`football_goals.py 
 `football.yml` asks for the games of the last 3 days (`football_goals.py recent`) while the key works, and leaves the files as they are when it
 does not. `match_archive.py build` carries the folder over. The Arabic names are Wikidata's (CC0), found by birth date and name together.
 
+By hand in `football/archive/`'s tools (the same files as in tshi-dev/UrTV, each row with the page it was read on): `league_points.json` (points taken
+away from a club), `archive_fixes.json` (games the source has wrong), `club_ar.json`. After every fixtures and tournaments run the archive job asks the past
+games the source stopped telling about once more (`match_archive.py again`, at most 60 requests).
+
 The generators read files of the app (the leagues it offers in `Prefs.java`, `assets/shared/teams.json`, `teams-ar.json`, `tournaments.json`,
 `Places.java` and `cities-world.json` for the catalogue, the page's symbols in `src/template.html`, the launcher's `stations.json`). Here they
 are taken from tshi-dev/UrTV at `APP_REF` (master) at the start of each run (`tools/inputs.sh`), so the data follows the app.

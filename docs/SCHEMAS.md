@@ -20,12 +20,17 @@ Match row: `{id, lg, s (season), t (UTC time), r (round), h, a (team ids), hn, a
 - `results/<league>.json`: `{v, id, en, ar, updated, results: [<row>]}`
 - `teams/<team>.json`: `{v, id, en, ar, updated, last: [{id, lg, s, t, home, vs, vsn, gf, ga, st, r}], next: [...]}`
 - `h2h/<a>-<b>.json` (a < b): `{v, pair, updated, meetings: [<row>]}`
-- `store/<league>/<season>.json`: `{v, league, id, season, updated, events: {<key>: <row>}}` — every game kept (8 seasons)
+- `store/<league>/<season>.json`: `{v, league, id, season, updated, events: {<key>: <row>}}` — every game kept (8 seasons). `was` on a row: the
+  source's own status word where the archive says another (`FT` for an empty one).
+- `st` everywhere: a game more than 4 hours old whose status is none of `FT`, `AET`, `PEN`, `AP`, `AOT` has no result: the source stopped telling in the
+  middle (`Q1`…`Q4`, `1H`, `HT`, `2H`, `OT`…). No table, form or champion counts it; `health.json` lists the ids in `stopped`.
+- `sports/<league>.json`, `sports/<league>/<season>.json`: `table` is `[]` for the NBA, the NFL and a past season whose games are not whole; `ded` on its
+  row: points taken away, already out of `pts`; `cup` is `{}` for a cup with nothing whole to show.
 - `goals/<league>/<season>.json` (4.4, `.github/tools/football_goals.py`): who scored and when, `{v, lg, s, through (the day of the newest game
   asked for), full, players: {<player id>: {ar, en}}, ev: {<game id>: [[minute, "h"|"a", <player id>, ""|"p"|"o"], ...]}, top?: [[<player id>,
   <team id>, goals], ...]}`. The side is the one the goal counts for; `p` a penalty, `o` an own goal; the minute a number, or a text like
   `"45+2"` (the feed gives 45 and 90 for added time today). A game is there only when its goals are its score; `full`: every finished game with
-  a goal has its row; `top`, the best 20 without own goals, only then, or at 99 % when `.github/tools/goals_sure.json`
+  a goal has its row; `top`, the best 20 without own goals and without the goals of a league's play-offs, only then, or at 99 % when `.github/tools/goals_sure.json`
   names just the games that are missing (a person compared the first five with the known list). `ar` is empty when no sure Arabic name is known.
 - `names.json`, `backfill.json`: openfootball names matched, the past seasons' games; `health.json`: the last run's counts and problems.
 
