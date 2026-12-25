@@ -25,8 +25,8 @@ Match row: `{id, lg, s (season), t (UTC time), r (round), h, a (team ids), hn, a
   asked for), full, players: {<player id>: {ar, en}}, ev: {<game id>: [[minute, "h"|"a", <player id>, ""|"p"|"o"], ...]}, top?: [[<player id>,
   <team id>, goals], ...]}`. The side is the one the goal counts for; `p` a penalty, `o` an own goal; the minute a number, or a text like
   `"45+2"` (the feed gives 45 and 90 for added time today). A game is there only when its goals are its score; `full`: every finished game with
-  a goal has its row; `top`, the best 20 without own goals, only then (or at 99 % for a season of `.github/tools/goals_sure.json`, checked by
-  hand). `ar` is empty when no sure Arabic name is known.
+  a goal has its row; `top`, the best 20 without own goals, only then, or at 99 % when `.github/tools/goals_sure.json`
+  names just the games that are missing (a person compared the first five with the known list). `ar` is empty when no sure Arabic name is known.
 - `names.json`, `backfill.json`: openfootball names matched, the past seasons' games; `health.json`: the last run's counts and problems.
 
 ## football/catalogue/ (v 1)

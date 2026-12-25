@@ -112,6 +112,19 @@ with tempfile.TemporaryDirectory() as t:
     check("…the season is full now: the top scorers, own goals not counted", f["full"] is True and f["ev"]["103"] == [[3, "h", "8", ""], ["45+1", "h", "9", "o"]]
           and f["top"] == [["8", "2", 2], ["7", "1", 1]] and f["through"] == day(1)[:10], f)
 
+    # a game the feed does not have yet: the top scorers stay, with their day; an old hole takes them away unless a person checked it
+    more = copy.deepcopy(store)
+    more["events"]["105"] = ev("105", "3", "1", "1", "0", day(0))
+    g.save(t / "arch2/store/4328/2026-2027.json", more)
+    b = g.argparse.Namespace(**{**vars(a), "archive": str(t / "arch2"), "goals": str(t / "new"), "out": str(t / "new2")})
+    g.recent(b, g.Asker(g.new_state(), None, 1, pace=0, fetch=lambda p, w: {"timeline": None}))
+    f2 = g.load(t / "new2/4328/2026-2027.json")
+    check("a game not in the feed yet: not full, yesterday's top scorers with their day", f2["full"] is False and f2["top"] == f["top"] and f2["through"] == f["through"], f2)
+    many = [dict(evs[0], id=str(i)) for i in range(200, 300)]
+    some = {x["id"]: [[5, "h", "7", ""], [9, "a", "7", ""]] for x in many[1:]}
+    sf = lambda sure: "top" in g.season_file("4328", "x", many, some, {}, "", sure)
+    check("99 of 100 games: top scorers only when a person checked that hole", not sf({}) and sf({"4328/x": ["200"]}) and not sf({"4328/x": ["201"]}))
+
     def refused(path, pause):
         raise g.urllib.error.HTTPError("https://x/", 403, "no", {}, None)
     before = {x.name: x.read_bytes() for x in (t / "goals/4328").iterdir()}

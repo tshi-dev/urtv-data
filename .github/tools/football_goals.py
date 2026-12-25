@@ -43,7 +43,8 @@ PACE = 0.79       # seconds from one request to the next: 76 a minute (the paid 
 TOP = 20
 UA = {"User-Agent": "football-data-reader/1.0"}
 GOALS = {"normal goal": "", "goal": "", "": "", "penalty": "p", "own goal": "o"}   # strTimelineDetail of a "Goal" row -> its mark; any other word: no goal
-SURE = Path(__file__).resolve().parent / "goals_sure.json"   # seasons a person checked: top scorers shown at 99 % of the games too
+SURE = Path(__file__).resolve().parent / "goals_sure.json"   # {"<league>/<season>": [the games without goals here]}: seasons whose first five
+#   a person compared with the known list; their top scorers are shown at 99 % of the games too, as long as no other game is missing
 
 
 def load(p, default=None):
@@ -68,14 +69,14 @@ def finished(e):
 
 def seasons(archive, leagues=None):
     """[(league, season, its finished games with a goal, oldest first)]. A game without TheSportsDB's id (the backfill) is left out when the
-    same game is there with one (the same clubs at the same home and the same score): it is a copy."""
+    same game is there with one: the same day and score with one of its two clubs at the same side (the other club may stand under another id)."""
     out = []
     for lg in leagues or LEAGUES:
         for f in sorted((Path(archive) / "store" / lg).glob("*.json"), reverse=True):   # the newest season first
             d = load(f, {})
             evs = [e for e in (d.get("events") or {}).values() if finished(e) and int(e["hs"]) + int(e["as"]) > 0]
-            have = {(e["h"], e["a"], e["hs"], e["as"]) for e in evs if e.get("id")}
-            evs = [e for e in evs if e.get("id") or (e["h"], e["a"], e["hs"], e["as"]) not in have]
+            have = {(e["t"][:10], side, e[side], e["hs"], e["as"]) for e in evs if e.get("id") for side in ("h", "a")}
+            evs = [e for e in evs if e.get("id") or not any((e["t"][:10], side, e[side], e["hs"], e["as"]) in have for side in ("h", "a"))]
             if evs:
                 out.append((lg, d["season"], sorted(evs, key=lambda e: (e["t"], e.get("id") or ""))))
     return out
@@ -350,7 +351,7 @@ def top_of(ev, games):
     return [[p, club[p].most_common(1)[0][0], k] for p, k in sorted(n.items(), key=lambda x: (-x[1], int(x[0])))[:TOP]]
 
 
-def season_file(lg, s, evs, ev, players, through, sure=()):
+def season_file(lg, s, evs, ev, players, through, sure=None):
     """goals/<league>/<season>.json: evs the season's finished games with goals, ev {game: its goals}"""
     games = {e["id"]: e for e in evs if e.get("id")}
     ev = {i: ev[i] for i in games if i in ev}   # by day
@@ -358,14 +359,15 @@ def season_file(lg, s, evs, ev, players, through, sure=()):
     full = len(ev) == len(evs)
     body = {"v": V, "lg": lg, "s": s, "through": through, "full": full,
             "players": {p: {"ar": players.get(p, {}).get("ar", ""), "en": players.get(p, {}).get("en", "")} for p in sorted(used, key=int)}, "ev": ev}
-    if full or (len(ev) >= 0.99 * len(evs) and f"{lg}/{s}" in sure):
+    missing = {e.get("id") or "" for e in evs} - set(ev)
+    if full or (len(ev) >= 0.99 * len(evs) and missing <= set((sure or {}).get(f"{lg}/{s}", []))):
         body["top"] = top_of(ev, games)
     return body
 
 
 def build(a):
     st = load(a.state) or new_state()
-    sure, report = set(load(SURE, [])), []
+    sure, report = load(SURE, {}), []
     for lg, s, evs in seasons(a.archive):
         why, ev, asked = collections.Counter(), {}, []
         for e in evs:
@@ -400,7 +402,7 @@ def recent(a, asker=None):
     now = dt.datetime.now(dt.timezone.utc)
     lo = (now - dt.timedelta(days=a.days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     k = asker or Asker(new_state(), None, a.minutes)
-    sure, changed = set(load(SURE, [])), 0
+    sure, changed = load(SURE, {}), 0
     if asker or ti.PAID:
         known = {lg for lg in LEAGUES if any(f.startswith(lg + "/") for f in files)}   # the leagues the feed gives goals for
         try:
@@ -433,6 +435,9 @@ def recent(a, asker=None):
                         players.update({p: k.st["players"][p] for p in fresh})
                     if ev:
                         body = season_file(lg, s, evs, ev, players, through, sure)
+                        late = [e for e in evs if e.get("id") not in ev and e["t"] >= lo]
+                        if late and "top" in old and "top" not in body and "top" in season_file(lg, s, [e for e in evs if e not in late], ev, players, "", sure):
+                            body.update(top=old["top"], through=old["through"])   # last night's game is not in the feed yet: the list stays, with its own day
                         if body != files.get(f"{lg}/{s}.json"):
                             files[f"{lg}/{s}.json"] = body
                             changed += 1
