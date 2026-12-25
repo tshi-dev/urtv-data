@@ -38,7 +38,7 @@ FINAL = {"FT", "AET", "PEN", "MATCH FINISHED", "AOT", "AP"}
 LEAGUES = ["4328", "4335", "4480", "4332", "4331", "4334", "4719", "4668", "4344", "4829", "4337", "4339", "4678", "4663", "4346", "4520",
            "5056", "5627", "5649"]
 PROBE = 12        # a season is asked whole only when one of its first PROBE games (spread over it) has a goal in the feed
-PACE = 0.8        # seconds before each request: under 75 a minute, the answer's own time aside (the paid key allows 100)
+PACE = 0.79       # seconds from one request to the next: 76 a minute (the paid key allows 100)
 TOP = 20
 UA = {"User-Agent": "football-data-reader/1.0"}
 GOALS = {"normal goal": "", "goal": "", "": "", "penalty": "p", "own goal": "o"}   # strTimelineDetail of a "Goal" row -> its mark; any other word: no goal
@@ -140,7 +140,7 @@ class Asker:
         self.st, self.file, self.pace = state, file, pace
         self.end = time.time() + minutes * 60
         self.fetch = fetch or (lambda path, pause: ti.fetch(ti.API + path, headers=UA, pause=pause))
-        self.bad = self.n = 0
+        self.bad = self.n = self.last = 0
 
     def ask(self, path):
         if time.time() > self.end:
@@ -148,8 +148,10 @@ class Asker:
         self.n += 1
         if self.n % 200 == 0:
             self.keep()
+        wait = max(0.0, self.last + self.pace - time.time())
+        self.last = time.time() + wait
         try:
-            d = self.fetch(path, self.pace)
+            d = self.fetch(path, wait)
             self.bad = 0
             return d or {}
         except Exception as x:   # noqa: BLE001  one game not read is asked again next time; many in a row: the key or the service is gone
