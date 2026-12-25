@@ -11,9 +11,9 @@ Facts and data that come from others stay under their sources' terms, which CC B
 
 | source | in | terms |
 |---|---|---|
-| TheSportsDB (thesportsdb.com) | `football/` (fixtures, results, ids, catalogue) | TheSportsDB's terms of use; credit TheSportsDB |
+| TheSportsDB (thesportsdb.com) | `football/` (fixtures, results, goals and scorers, ids, catalogue) | TheSportsDB's terms of use; credit TheSportsDB |
 | openfootball (github.com/openfootball) | `football/archive/` past seasons (backfill) | public domain (CC0) |
-| Wikidata / Wikipedia | Arabic club names | Wikidata CC0; Wikipedia CC BY-SA 4.0 where a name was taken from an article |
+| Wikidata / Wikipedia | Arabic club names; the scorers' Arabic names (`football/archive/goals/`, Wikidata only) | Wikidata CC0; Wikipedia CC BY-SA 4.0 where a name was taken from an article |
 | GeoNames (geonames.org) | city data, if published here | CC BY 4.0; credit GeoNames |
 | Yahoo Finance | `markets/` | prices are Yahoo's and its exchanges'; for display in UrTV only, **not** covered by CC BY 4.0 and not for reuse |
 | mp3quran.net, radio stations | `stations/` (a check of public stream addresses) | the streams belong to their stations |

@@ -6,7 +6,7 @@
 index.json                     every dataset: v, updated, sha256, count, bytes, and each file's sha256 and size
 football/leagues/              <league-slug>.json (a week of games and the last day's results), tournaments.json, report.json, tournaments-report.json
 football/archive/              index.json, results/<league>.json, teams/<team>.json, h2h/<a>-<b>.json, store/<league>/<season>.json,
-                               names.json, backfill.json, health.json
+                               goals/<league>/<season>.json (who scored, the top scorers), names.json, backfill.json, health.json
 football/catalogue/            catalogue.json, state.json (where the slow weekly crawl stopped), report.md
 games/                         <game>.json (charades, khanat, letter-hive, missing-word, odd-one, word5-answers, word5-guesses)
 games/quiz/                    quiz.json

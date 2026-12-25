@@ -16,6 +16,11 @@ free key and Yahoo need none; pushes use the workflow's own `GITHUB_TOKEN`).
 | `stations/` | `data-stations/stations/` | `stations-check.yml` (`check_stations.py`, `find_streams.py`, `aloula_probe.py`, ffmpeg) → `stations.yml` | UrTV: a push of the station list or the tools, by hand; here weekly `17 5 * * 1` | none in the apps: a report for people (the list itself ships in the launcher) | 5 files, 51 KB |
 | `photos/` (metadata only) | `data-photo-packs/packs-built/index.json` | `photo-packs.yml` on `work/photo-packs` (by hand) → `seed.yml` (by hand) | by hand | none on a release: the screensaver reads `photos/packs.json` of its own app branch (`PackStore.INDEX_URL`); the zips are UrTV releases `photos-<id>` | 1 file, 3 KB (the covers and sheets, 1.4 MB, stay in UrTV) |
 
+`football/archive/goals/` (4.4; a season is there when at least a tenth of its games have goals in the feed) comes from TheSportsDB's timelines (`lookuptimeline.php`, one request a game) and needs the paid key: the free
+one gives five rows a game. The past seasons were read once (`football_goals.py ask`, `names`, `build`); after that the archive job of
+`football.yml` asks for the games of the last 3 days (`football_goals.py recent`) while the key works, and leaves the files as they are when it
+does not. `match_archive.py build` carries the folder over. The Arabic names are Wikidata's (CC0), found by birth date and name together.
+
 The generators read files of the app (the leagues it offers in `Prefs.java`, `assets/shared/teams.json`, `teams-ar.json`, `tournaments.json`,
 `Places.java` and `cities-world.json` for the catalogue, the page's symbols in `src/template.html`, the launcher's `stations.json`). Here they
 are taken from tshi-dev/UrTV at `APP_REF` (master) at the start of each run (`tools/inputs.sh`), so the data follows the app.
