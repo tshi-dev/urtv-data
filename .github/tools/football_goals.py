@@ -67,7 +67,7 @@ def save(p, body, **kw):
 
 # ---- the archive
 def finished(e):
-    return (e.get("st") or "").upper() in FINAL and str(e.get("hs") or "").isdigit() and str(e.get("as") or "").isdigit()
+    return (e.get("st") or "").upper() in FINAL and str(e.get("hs")).isdigit() and str(e.get("as")).isdigit()   # a corrected game has numbers, and 0 is one
 
 
 def seasons(archive, leagues=None):
@@ -201,7 +201,7 @@ def new_state():
 
 
 def spread(evs, n):
-    return evs if len(evs) <= n else [evs[i * (len(evs) - 1) // (n - 1)] for i in range(n)]
+    return evs if len(evs) <= n else [evs[i * (len(evs) - 1) // max(1, n - 1)] for i in range(n)]
 
 
 def sample(all_seasons, n):
@@ -354,10 +354,11 @@ def top_of(ev, games):
     return [[p, club[p].most_common(1)[0][0], k] for p, k in sorted(n.items(), key=lambda x: (-x[1], int(x[0])))[:TOP]]
 
 
-def counted(lg, evs):
+def counted(lg, evs, s):
     """R-945 the games whose goals make the top scorers: a league's matchdays without its play-offs, a continental cup without its qualifying rounds"""
     if lg in honours_study.CUPS:
-        return [e for e in evs if not (lg in EARLY and e["t"][5:7] in ("06", "07", "08"))]
+        first = s[:4] if re.fullmatch(r"\d{4}-\d{4}", s) else "-"   # the summer it begins in: the final of June 2024 is the tournament (Real Madrid's two goals)
+        return [e for e in evs if not (lg in EARLY and e["t"][:4] == first and e["t"][5:7] in ("06", "07", "08"))]
     return honours_study.league_games(evs) if evs else []
 
 
@@ -371,7 +372,7 @@ def season_file(lg, s, evs, ev, players, through, sure=None):
             "players": {p: {"ar": players.get(p, {}).get("ar", ""), "en": players.get(p, {}).get("en", "")} for p in sorted(used, key=int)}, "ev": ev}
     missing = {e.get("id") or "" for e in evs} - set(ev)
     if full or (len(ev) >= 0.99 * len(evs) and missing <= set((sure or {}).get(f"{lg}/{s}", []))):
-        ours = {e.get("id") for e in counted(lg, evs)}
+        ours = {e.get("id") for e in counted(lg, evs, s)}
         body["top"] = top_of({i: g for i, g in ev.items() if i in ours}, games)
     return body
 
@@ -439,7 +440,9 @@ def recent(a, asker=None):
                             k.st["players"][p] = dict(same)
                         else:
                             k.player(p, k.st["players"][p]["en"])
-                finally:   # stopped half way: what was read is kept
+                finally:   # stopped half way: what was read is kept, a game with a scorer not asked yet waits for the next run (his Arabic name would never come)
+                    nameless = {p for p in {g[2] for i in ev if i not in old["ev"] for g in ev[i]} - set(players) if not {"born", "ar"} & set(k.st["players"].get(p, {}))}
+                    ev = {i: g for i, g in ev.items() if i in old["ev"] or not nameless & {x[2] for x in g}}
                     fresh = {g[2] for i in ev if i not in old["ev"] for g in ev[i]} - set(players)
                     if fresh:
                         add_names({p: k.st["players"][p] for p in fresh}, getattr(a, "query", None))

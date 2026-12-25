@@ -131,8 +131,19 @@ with tempfile.TemporaryDirectory() as t:
     f3 = g.season_file("4331", "x", lge, goal, {}, "")
     check("a play-off's goal is in the file, not among the top scorers", "320" in f3["ev"] and f3["full"] and f3["top"][0][2] == 9, f3["top"])
     cup = [dict(evs[0], id="330", r="1", t="2026-07-21T18:00:00Z"), dict(evs[0], id="331", r="1", t="2026-09-15T18:00:00Z"), dict(evs[0], id="332", r="200", t="2027-05-29T18:00:00Z")]
-    f4 = g.season_file("4480", "x", cup, {x["id"]: [[5, "h", "7", ""]] for x in cup}, {}, "")
+    f4 = g.season_file("4480", "2026-2027", cup, {x["id"]: [[5, "h", "7", ""]] for x in cup}, {}, "")
     check("a cup: its final counts, its qualifying games do not", f4["top"][0][2] == 2, f4["top"])
+    june = [dict(evs[0], id="340", r="1", t="2023-07-11T18:00:00Z"), dict(evs[0], id="341", r="200", t="2024-06-01T19:00:00Z"), dict(evs[0], id="342", r="1", t="2024-02-13T19:00:00Z", hs=2, **{"as": 0})]
+    f5 = g.season_file("4480", "2023-2024", june, {x["id"]: [[5, "h", "7", ""]] for x in june}, {}, "")
+    check("R-1015: a final in June counts, the summer before it does not; a score of numbers is a score", f5["top"][0][2] == 2 and g.finished(june[2]), f5["top"])
+    # a scorer whose own page did not answer: his game waits for the next run, his name is not lost for good
+    def half(p, w):
+        if p.startswith("lookuptimeline"):
+            return fetch(p, w)
+        raise OSError("no answer")
+    g.recent(g.argparse.Namespace(**{**vars(a), "out": str(t / "new3")}), g.Asker(g.new_state(), None, 1, pace=0, fetch=half))
+    f6 = g.load(t / "new3/4328/2026-2027.json")
+    check("R-1015: a scorer not asked yet: the game is not kept, so the next run asks both", "103" not in f6["ev"] and "9" not in f6["players"], f6)
 
     # R-919 the archive job asks the stopped games again, and gives the answers to the build
     wf = (ROOT / ".github/workflows/football.yml").read_text(encoding="utf-8")
