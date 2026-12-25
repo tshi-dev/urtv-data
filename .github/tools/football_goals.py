@@ -273,47 +273,54 @@ def sparql(q):
 
 
 def choose(p, rows):
-    """the Arabic name of the one footballer born that day with that name ("" when none, or more than one)"""
+    """the Arabic name of the footballer born that day with that name; None when nobody has it, "" when it is not sure or not known"""
     same = [r for r in rows if p.get("wd") and r["item"].endswith("/" + p["wd"])]   # TheSportsDB names the item, and the birth date is the same
-    if same:
-        return arabic(same[0].get("ar", ""))
     names = [n for n in [p["en"], *re.split(r"[,;/]", p.get("alt") or "")] if n.strip()]
-    hit = {}
-    for r in rows:
-        if any(alike(n, x) for n in names for x in [r.get("en", ""), *r.get("alts", "").split("|")] if x):
-            hit[r["item"]] = r.get("ar", "")
-    return arabic(next(iter(hit.values()))) if len(hit) == 1 else ""
+    hit = same or [r for r in rows if any(alike(n, x) for n in names for x in (r.get("en", ""), r.get("other", "")) if x)]
+    if not hit:
+        return None
+    found = {arabic(r.get("ar", "")) for r in hit} - {""}   # Wikidata has some men twice: one of the two items with an Arabic name will do
+    return found.pop() if len(found) == 1 else ""
 
 
-def add_names(players, query=sparql, size=30):
-    """fills "ar" of every player with a birth date that was not looked up yet"""
-    by = {}
-    for p in players.values():
-        if p.get("born") and "ar" not in p:
-            by.setdefault(p["born"], []).append(p)
-    days = sorted(by)
-    for i in range(0, len(days), size):
-        part = days[i:i + size]
-        vals = " ".join(f'"{d}T00:00:00Z"^^xsd:dateTime' for d in part)
-        try:
-            rows = query("""SELECT ?item ?dob ?en ?ar (GROUP_CONCAT(DISTINCT ?alt; separator="|") AS ?alts) WHERE { VALUES ?dob { %s }
-                ?item wdt:P569 ?dob; wdt:P106 wd:Q937857 . OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = "en") }
-                OPTIONAL { ?item rdfs:label ?ar FILTER(LANG(?ar) = "ar") } OPTIONAL { ?item skos:altLabel ?alt FILTER(LANG(?alt) = "en") }
-                } GROUP BY ?item ?dob ?en ?ar""" % vals)
-        except Exception as x:   # noqa: BLE001  not answered: these names are looked up next time
-            print("wikidata:", type(x).__name__, getattr(x, "code", ""), flush=True)
-            continue
-        day = {}
-        for r in rows:
-            day.setdefault(r["dob"][:10], []).append(r)
-        for d in part:
-            for p in by[d]:
-                p["ar"] = choose(p, day.get(d, []))
+def day_query(days, other):
+    """the footballers born on these days, with their English and Arabic names (other: each other English name too, slower)"""
+    vals = " ".join(f'"{d}T00:00:00Z"^^xsd:dateTime' for d in days)
+    label = lambda v, what, lang: f'OPTIONAL {{ ?item {what} ?{v} FILTER(LANG(?{v}) = "{lang}") }}'
+    return (f"SELECT ?item ?dob ?en ?ar {'?other' if other else ''} WHERE {{ hint:Query hint:optimizer \"None\" . VALUES ?dob {{ {vals} }} "
+            f"?item wdt:P569 ?dob . ?item wdt:P106 wd:Q937857 . {label('en', 'rdfs:label', 'en')} {label('ar', 'rdfs:label', 'ar')} "
+            f"{label('other', 'skos:altLabel', 'en') if other else ''} }}")
+
+
+def add_names(players, query=None, size=25, keep=lambda: None):
+    """fills "ar" of every player with a birth date that was not looked up yet: by the names' first form, then by the others"""
+    query = query or sparql
+    for step in ("ar1", "ar"):
+        by = {}
+        for p in players.values():
+            if p.get("born") and "ar" not in p and (step == "ar" or "ar1" not in p):
+                by.setdefault(p["born"], []).append(p)
+        days = sorted(by)
+        for i in range(0, len(days), size):
+            part = days[i:i + size]
+            try:
+                rows = query(day_query(part, step == "ar"))
+            except Exception as x:   # noqa: BLE001  not answered: these names are looked up next time
+                print("wikidata:", type(x).__name__, getattr(x, "code", ""), flush=True)
+                continue
+            for p in (p for d in part for p in by[d]):
+                ar = choose(p, [r for r in rows if r["dob"][:10] == p["born"]])
+                if ar is not None or step == "ar":
+                    p["ar"] = ar or ""
+                    p.pop("ar1", None)
+                else:
+                    p["ar1"] = 1   # looked for once
+            keep()
 
 
 def names(a):
     st = load(a.state) or new_state()
-    add_names(st["players"])
+    add_names(st["players"], keep=lambda: save(a.state, st))
     save(a.state, st)
     ps = st["players"].values()
     print(f"{len(ps)} scorers, {sum(bool(p.get('born')) for p in ps)} with a birth date, {sum(bool(p.get('ar')) for p in ps)} with an Arabic name")
@@ -411,7 +418,7 @@ def recent(a, asker=None):
                 finally:   # stopped half way: what was read is kept
                     fresh = {g[2] for i in ev if i not in old["ev"] for g in ev[i]} - set(players)
                     if fresh:
-                        add_names({p: k.st["players"][p] for p in fresh}, *([a.query] if getattr(a, "query", None) else []))
+                        add_names({p: k.st["players"][p] for p in fresh}, getattr(a, "query", None))
                         players.update({p: k.st["players"][p] for p in fresh})
                     if ev:
                         body = season_file(lg, s, evs, ev, players, through, sure)

@@ -58,10 +58,11 @@ check("minutes", [g.minute(x) for x in ("13", "45+2", "90+10", "", "x", "999", "
 
 # the names
 p = {"en": "Raphael Guerreiro", "born": "1993-12-22"}
-R = lambda q, en, ar="", alts="": {"item": "http://www.wikidata.org/entity/" + q, "dob": "1993-12-22T00:00:00Z", "en": en, "ar": ar, "alts": alts}
+R = lambda q, en, ar="", other="": {"item": "http://www.wikidata.org/entity/" + q, "dob": "1993-12-22T00:00:00Z", "en": en, "ar": ar, "other": other}
 check("a name by birth date and name", g.choose(p, [R("Q1", "Raphaël Guerreiro", "رافاييل غيريرو"), R("Q2", "Other Man", "آخر")]) == "رافاييل غيريرو")
+check("the same man twice in Wikidata, one with an Arabic name", g.choose(p, [R("Q1", "Raphaël Guerreiro", "رافاييل"), R("Q2", "Raphael Guerreiro")]) == "رافاييل")
 check("two players it could be: no name", g.choose(p, [R("Q1", "Raphaël Guerreiro", "رافاييل"), R("Q2", "Raphael Guerreiro", "آخر")]) == "")
-check("one word in common is not the same man", g.choose(p, [R("Q1", "Raphael Silva", "رافاييل سيلفا")]) == "")
+check("one word in common is not the same man", g.choose(p, [R("Q1", "Raphael Silva", "رافاييل سيلفا")]) is None)
 check("a longer name is", g.choose(p, [R("Q1", "Raphaël Adelino José Guerreiro", "رافاييل غيريرو")]) == "رافاييل غيريرو")
 check("no Arabic letters, no name", g.choose(p, [R("Q1", "Raphaël Guerreiro", "Raphaël")]) == "")
 ps = {"1": dict(p), "2": {"en": "No Birthday", "born": ""}}
