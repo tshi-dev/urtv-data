@@ -30,6 +30,7 @@ import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import name_ar          # noqa: E402  an Arabic name must sound like the Latin one (anybody can write into Wikidata)
 import team_ids as ti   # noqa: E402  the key, redact() and the fetch that waits a 429 out
 
 V = 1
@@ -279,16 +280,20 @@ def choose(p, rows):
     hit = same or [r for r in rows if any(alike(n, x) for n in names for x in (r.get("en", ""), r.get("other", "")) if x)]
     if not hit:
         return None
-    found = {arabic(r.get("ar", "")) for r in hit} - {""}   # Wikidata has some men twice: one of the two items with an Arabic name will do
-    return found.pop() if len(found) == 1 else ""
+    found = [x for x in dict.fromkeys(arabic(r.get(k, "")) for r in hit for k in ("ar", "title")) if x]   # the label, the Arabic article's title
+    got = name_ar.pick(p["en"], *found)
+    if found and not got:
+        p["refused"] = found   # for a person to read, never published
+    return got
 
 
 def day_query(days, other):
     """the footballers born on these days, with their English and Arabic names (other: each other English name too, slower)"""
     vals = " ".join(f'"{d}T00:00:00Z"^^xsd:dateTime' for d in days)
     label = lambda v, what, lang: f'OPTIONAL {{ ?item {what} ?{v} FILTER(LANG(?{v}) = "{lang}") }}'
-    return (f"SELECT ?item ?dob ?en ?ar {'?other' if other else ''} WHERE {{ hint:Query hint:optimizer \"None\" . VALUES ?dob {{ {vals} }} "
+    return (f"SELECT ?item ?dob ?en ?ar ?title {'?other' if other else ''} WHERE {{ hint:Query hint:optimizer \"None\" . VALUES ?dob {{ {vals} }} "
             f"?item wdt:P569 ?dob . ?item wdt:P106 wd:Q937857 . {label('en', 'rdfs:label', 'en')} {label('ar', 'rdfs:label', 'ar')} "
+            f"OPTIONAL {{ ?page schema:about ?item ; schema:isPartOf <https://ar.wikipedia.org/> ; schema:name ?title }} "
             f"{label('other', 'skos:altLabel', 'en') if other else ''} }}")
 
 
@@ -324,6 +329,12 @@ def names(a):
     save(a.state, st)
     ps = st["players"].values()
     print(f"{len(ps)} scorers, {sum(bool(p.get('born')) for p in ps)} with a birth date, {sum(bool(p.get('ar')) for p in ps)} with an Arabic name")
+    for p in ps:
+        if p.get("refused"):
+            print("refused:", p["en"], "|", " | ".join(p["refused"]))
+    kept = sorted((name_ar.likeness(p["en"], p["ar"]), p["en"], p["ar"]) for p in ps if p.get("ar"))
+    for n, en, ar in kept[:100]:
+        print(f"kept {n:.2f}: {en} | {ar}")
     return 0
 
 

@@ -58,10 +58,13 @@ check("minutes", [g.minute(x) for x in ("13", "45+2", "90+10", "", "x", "999", "
 
 # the names
 p = {"en": "Raphael Guerreiro", "born": "1993-12-22"}
-R = lambda q, en, ar="", other="": {"item": "http://www.wikidata.org/entity/" + q, "dob": "1993-12-22T00:00:00Z", "en": en, "ar": ar, "other": other}
+R = lambda q, en, ar="", other="", title="": {"title": title, "item": "http://www.wikidata.org/entity/" + q, "dob": "1993-12-22T00:00:00Z", "en": en, "ar": ar, "other": other}
 check("a name by birth date and name", g.choose(p, [R("Q1", "Raphaël Guerreiro", "رافاييل غيريرو"), R("Q2", "Other Man", "آخر")]) == "رافاييل غيريرو")
 check("the same man twice in Wikidata, one with an Arabic name", g.choose(p, [R("Q1", "Raphaël Guerreiro", "رافاييل"), R("Q2", "Raphael Guerreiro")]) == "رافاييل")
-check("two players it could be: no name", g.choose(p, [R("Q1", "Raphaël Guerreiro", "رافاييل"), R("Q2", "Raphael Guerreiro", "آخر")]) == "")
+bad = dict(p)
+check("a label that is another word is refused (an insult in Wikidata), and kept aside for a person", g.choose(bad, [R("Q1", "Raphaël Guerreiro", "كلب")]) == ""
+      and bad["refused"] == ["كلب"])
+check("…the Arabic article's title is taken then", g.choose(dict(p), [R("Q1", "Raphaël Guerreiro", "كلب", title="رافاييل غيريرو (لاعب كرة)")]) == "رافاييل غيريرو")
 check("one word in common is not the same man", g.choose(p, [R("Q1", "Raphael Silva", "رافاييل سيلفا")]) is None)
 check("a longer name is", g.choose(p, [R("Q1", "Raphaël Adelino José Guerreiro", "رافاييل غيريرو")]) == "رافاييل غيريرو")
 check("no Arabic letters, no name", g.choose(p, [R("Q1", "Raphaël Guerreiro", "Raphaël")]) == "")
@@ -102,7 +105,7 @@ with tempfile.TemporaryDirectory() as t:
                                  for r in (row("3", "Normal Goal", "2", pid="8", name="C D"), row("45+1", "Own Goal", "2", pid="9", name="E F"))]}
         return {"players": [{"idPlayer": "9", "strPlayer": "E F", "dateBorn": "1993-12-22"}]}
     a = g.argparse.Namespace(archive=str(arch), goals=str(t / "goals"), out=str(t / "new"), days=3, minutes=1,
-                             query=lambda q: [R("Q1", "E F", "إي إف")])
+                             query=lambda q: [R("Q1", "E F", "إيف")])
     g.recent(a, g.Asker(g.new_state(), None, 1, pace=0, fetch=fetch))
     f = g.load(t / "new/4328/2026-2027.json")
     check("the daily run asks only the last days' game without goals, and only the new player", asked == ["lookuptimeline.php?id=103", "lookupplayer.php?id=9"], asked)
