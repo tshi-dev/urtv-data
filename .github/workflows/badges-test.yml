@@ -1,0 +1,45 @@
+name: Crests (test)
+
+# Every club's crest address (.github/tools/club_badges.py), on the test branch only. The result is an artifact and nothing else: no branch is
+# written (contents: read). The key is the secret THESPORTSDB_KEY: never printed, and the artifact is searched for it before it is given.
+on:
+  push:
+    branches: ['test/44-badges-1']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: badges-test
+  cancel-in-progress: false
+
+jobs:
+  badges:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          persist-credentials: false
+      - name: The archive's index (read only)
+        run: |
+          mkdir -p arch out
+          git fetch -q --depth=1 https://github.com/${{ github.repository }} data
+          git archive FETCH_HEAD football/archive/index.json | tar -x -C arch
+      - name: Ask TheSportsDB
+        env:
+          THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
+        run: python3 -u .github/tools/club_badges.py --index arch/football/archive/index.json --out out/badges.json --gap 5 --minutes 110
+      - name: The key is not in it
+        id: clean
+        env:
+          THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
+        run: |
+          test -n "$THESPORTSDB_KEY"
+          if grep -rqF -- "$THESPORTSDB_KEY" out; then echo "the key is in the output: no artifact"; exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
+        if: always() && steps.clean.outcome == 'success'
+        with:
+          name: badges-${{ github.run_id }}
+          path: out
+          retention-days: 14
