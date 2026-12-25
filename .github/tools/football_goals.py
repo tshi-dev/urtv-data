@@ -30,6 +30,7 @@ import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import honours_study    # noqa: E402  the games a league's table counts, and which ids are cups
 import name_ar          # noqa: E402  an Arabic name must sound like the Latin one (anybody can write into Wikidata)
 import team_ids as ti   # noqa: E402  the key, redact() and the fetch that waits a 429 out
 
@@ -41,6 +42,7 @@ LEAGUES = ["4328", "4335", "4480", "4332", "4331", "4334", "4719", "4668", "4344
 PROBE = 12        # a season is asked whole only when one of its first PROBE games (spread over it) has a goal in the feed
 PACE = 0.79       # seconds from one request to the next: 76 a minute (the paid key allows 100)
 TOP = 20
+EARLY = {"4480", "4719"}   # their qualifying rounds, June to August, are not the tournament the top scorers are counted in
 LEAST = 0.1       # a season with fewer of its games than this gets no file: the feed does not really have that league
 UA = {"User-Agent": "football-data-reader/1.0"}
 GOALS = {"normal goal": "", "goal": "", "": "", "penalty": "p", "own goal": "o"}   # strTimelineDetail of a "Goal" row -> its mark; any other word: no goal
@@ -352,6 +354,13 @@ def top_of(ev, games):
     return [[p, club[p].most_common(1)[0][0], k] for p, k in sorted(n.items(), key=lambda x: (-x[1], int(x[0])))[:TOP]]
 
 
+def counted(lg, evs):
+    """R-945 the games whose goals make the top scorers: a league's matchdays without its play-offs, a continental cup without its qualifying rounds"""
+    if lg in honours_study.CUPS:
+        return [e for e in evs if not (lg in EARLY and e["t"][5:7] in ("06", "07", "08"))]
+    return honours_study.league_games(evs) if evs else []
+
+
 def season_file(lg, s, evs, ev, players, through, sure=None):
     """goals/<league>/<season>.json: evs the season's finished games with goals, ev {game: its goals}"""
     games = {e["id"]: e for e in evs if e.get("id")}
@@ -362,7 +371,8 @@ def season_file(lg, s, evs, ev, players, through, sure=None):
             "players": {p: {"ar": players.get(p, {}).get("ar", ""), "en": players.get(p, {}).get("en", "")} for p in sorted(used, key=int)}, "ev": ev}
     missing = {e.get("id") or "" for e in evs} - set(ev)
     if full or (len(ev) >= 0.99 * len(evs) and missing <= set((sure or {}).get(f"{lg}/{s}", []))):
-        body["top"] = top_of(ev, games)
+        ours = {e.get("id") for e in counted(lg, evs)}
+        body["top"] = top_of({i: g for i, g in ev.items() if i in ours}, games)
     return body
 
 

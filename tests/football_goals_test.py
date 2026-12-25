@@ -125,6 +125,21 @@ with tempfile.TemporaryDirectory() as t:
     sf = lambda sure: "top" in g.season_file("4328", "x", many, some, {}, "", sure)
     check("99 of 100 games: top scorers only when a person checked that hole", not sf({}) and sf({"4328/x": ["200"]}) and not sf({"4328/x": ["201"]}))
 
+    # R-945 a league's play-offs (Bundesliga 2022-23: round 160) and a continental cup's qualifying games make no top scorer
+    lge = [dict(evs[0], id=str(300 + i), r=str(i + 1), h=str(i), a="99", t=f"2026-05-{i + 1:02}T18:00:00Z") for i in range(9)] + [dict(evs[0], id="320", r="160", h="1", a="2")]
+    goal = {x["id"]: [[5, "h", "7", ""]] for x in lge}
+    f3 = g.season_file("4331", "x", lge, goal, {}, "")
+    check("a play-off's goal is in the file, not among the top scorers", "320" in f3["ev"] and f3["full"] and f3["top"][0][2] == 9, f3["top"])
+    cup = [dict(evs[0], id="330", r="1", t="2026-07-21T18:00:00Z"), dict(evs[0], id="331", r="1", t="2026-09-15T18:00:00Z"), dict(evs[0], id="332", r="200", t="2027-05-29T18:00:00Z")]
+    f4 = g.season_file("4480", "x", cup, {x["id"]: [[5, "h", "7", ""]] for x in cup}, {}, "")
+    check("a cup: its final counts, its qualifying games do not", f4["top"][0][2] == 2, f4["top"])
+
+    # R-919 the archive job asks the stopped games again, and gives the answers to the build
+    wf = (ROOT / ".github/workflows/football.yml").read_text(encoding="utf-8")
+    ask, make = wf.find("match_archive.py again --prev prev --out again.json"), wf.find("match_archive.py build")
+    check("football.yml: the stopped games are asked before the build, which reads the answers, and never stop the run",
+          0 < ask < make and "--live again.json" in wf[make:] and "continue-on-error: true" in wf[ask - 500:ask], (ask, make))
+
     def refused(path, pause):
         raise g.urllib.error.HTTPError("https://x/", 403, "no", {}, None)
     before = {x.name: x.read_bytes() for x in (t / "goals/4328").iterdir()}
