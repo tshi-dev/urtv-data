@@ -41,6 +41,7 @@ LEAGUES = ["4328", "4335", "4480", "4332", "4331", "4334", "4719", "4668", "4344
 PROBE = 12        # a season is asked whole only when one of its first PROBE games (spread over it) has a goal in the feed
 PACE = 0.79       # seconds from one request to the next: 76 a minute (the paid key allows 100)
 TOP = 20
+LEAST = 0.1       # a season with fewer of its games than this gets no file: the feed does not really have that league
 UA = {"User-Agent": "football-data-reader/1.0"}
 GOALS = {"normal goal": "", "goal": "", "": "", "penalty": "p", "own goal": "o"}   # strTimelineDetail of a "Goal" row -> its mark; any other word: no goal
 SURE = Path(__file__).resolve().parent / "goals_sure.json"   # {"<league>/<season>": [the games without goals here]}: seasons whose first five
@@ -384,7 +385,7 @@ def build(a):
             for r in rows:
                 st["players"].setdefault(r[3], {"en": r[4]})
         size = 0
-        if ev:
+        if len(ev) >= LEAST * len(evs) and ev:
             f = Path(a.out) / lg / f"{s}.json"
             save(f, season_file(lg, s, evs, ev, st["players"], max(asked), sure))
             size = f.stat().st_size

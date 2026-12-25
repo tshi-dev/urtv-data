@@ -16,7 +16,7 @@ free key and Yahoo need none; pushes use the workflow's own `GITHUB_TOKEN`).
 | `stations/` | `data-stations/stations/` | `stations-check.yml` (`check_stations.py`, `find_streams.py`, `aloula_probe.py`, ffmpeg) → `stations.yml` | UrTV: a push of the station list or the tools, by hand; here weekly `17 5 * * 1` | none in the apps: a report for people (the list itself ships in the launcher) | 5 files, 51 KB |
 | `photos/` (metadata only) | `data-photo-packs/packs-built/index.json` | `photo-packs.yml` on `work/photo-packs` (by hand) → `seed.yml` (by hand) | by hand | none on a release: the screensaver reads `photos/packs.json` of its own app branch (`PackStore.INDEX_URL`); the zips are UrTV releases `photos-<id>` | 1 file, 3 KB (the covers and sheets, 1.4 MB, stay in UrTV) |
 
-`football/archive/goals/` (4.4) comes from TheSportsDB's timelines (`lookuptimeline.php`, one request a game) and needs the paid key: the free
+`football/archive/goals/` (4.4; a season is there when at least a tenth of its games have goals in the feed) comes from TheSportsDB's timelines (`lookuptimeline.php`, one request a game) and needs the paid key: the free
 one gives five rows a game. The past seasons were read once (`football_goals.py ask`, `names`, `build`); after that the archive job of
 `football.yml` asks for the games of the last 3 days (`football_goals.py recent`) while the key works, and leaves the files as they are when it
 does not. `match_archive.py build` carries the folder over. The Arabic names are Wikidata's (CC0), found by birth date and name together.
