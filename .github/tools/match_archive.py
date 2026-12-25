@@ -406,6 +406,8 @@ def build(args):
     teams, pairs = derive(store, out, prev, now, stamp)
     if (prev / "f1").is_dir() and prev != out:   # the F1 file is asked once a day (sports_files.py f1): every other run carries it over
         shutil.copytree(prev / "f1", out / "f1", dirs_exist_ok=True)
+    if (prev / "goals").is_dir() and prev != out:   # 4.4 who scored (football_goals.py): not made here, carried over as it is
+        shutil.copytree(prev / "goals", out / "goals", dirs_exist_ok=True)
     size = sum(f.stat().st_size for f in out.rglob("*.json"))
     health = {"updated": stamp, "events": after, "new": counts["new"], "updated_events": counts["updated"], "pruned": dropped,
               "leagues": len({lg for lg, _ in store.leagues}), "seasons": len(store.leagues), "teams": teams, "pairs": pairs,

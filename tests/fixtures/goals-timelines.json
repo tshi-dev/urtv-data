@@ -1,0 +1,643 @@
+{
+"2536538": {
+"e": {
+"id": "2536538",
+"lg": "4480",
+"s": "2026-2027",
+"t": "2026-07-28T18:15:00Z",
+"h": "134318",
+"a": "140667",
+"hn": "Celje",
+"an": "Egnatia",
+"hs": "2",
+"as": "2",
+"st": "PEN",
+"r": "2",
+"sp": "Soccer",
+"pp": false,
+"src": "tsdb"
+},
+"timeline": [
+{
+"idEvent": "2536538",
+"strTimeline": "Goal",
+"strTimelineDetail": "Own Goal",
+"strHome": "No",
+"idPlayer": "34345452",
+"strPlayer": "Darko Hrka",
+"intTime": "21",
+"idTeam": "140667",
+"strComment": "NULL"
+},
+{
+"idEvent": "2536538",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34246737",
+"strPlayer": "Mario Kvesić",
+"intTime": "34",
+"idTeam": "134318",
+"strComment": "NULL"
+},
+{
+"idEvent": "2536538",
+"strTimeline": "Goal",
+"strTimelineDetail": "Penalty",
+"strHome": "Yes",
+"idPlayer": "34246737",
+"strPlayer": "Mario Kvesić",
+"intTime": "97",
+"idTeam": "134318",
+"strComment": "NULL"
+},
+{
+"idEvent": "2536538",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "No",
+"idPlayer": "34228543",
+"strPlayer": "Geralb Smajli",
+"intTime": "114",
+"idTeam": "140667",
+"strComment": "NULL"
+},
+{
+"idEvent": "2536538",
+"strTimeline": "Card",
+"strTimelineDetail": "Yellow Card",
+"strHome": "Yes",
+"idPlayer": "34349236",
+"strPlayer": "Papa Daniel",
+"intTime": "68",
+"idTeam": "134318",
+"strComment": "Foul"
+}
+]
+},
+"2492401": {
+"e": {
+"id": "2492401",
+"lg": "4480",
+"s": "2026-2027",
+"t": "2026-07-29T17:00:00Z",
+"h": "134010",
+"a": "133899",
+"hn": "Lech Poznań",
+"an": "AGF Aarhus",
+"hs": "1",
+"as": "4",
+"st": "PEN",
+"r": "2",
+"sp": "Soccer",
+"pp": false,
+"src": "tsdb"
+},
+"timeline": [
+{
+"idEvent": "2492401",
+"strTimeline": "Var",
+"strTimelineDetail": "Penalty cancelled",
+"strHome": "Yes",
+"idPlayer": "34174147",
+"strPlayer": "Robert Gumny",
+"intTime": "20",
+"idTeam": "134010",
+"strComment": "NULL"
+},
+{
+"idEvent": "2492401",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34174147",
+"strPlayer": "Robert Gumny",
+"intTime": "21",
+"idTeam": "134010",
+"strComment": "NULL"
+},
+{
+"idEvent": "2492401",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "No",
+"idPlayer": "34433231",
+"strPlayer": "Tobias Bech Kristensen",
+"intTime": "32",
+"idTeam": "133899",
+"strComment": "NULL"
+},
+{
+"idEvent": "2492401",
+"strTimeline": "Var",
+"strTimelineDetail": "Penalty confirmed",
+"strHome": "No",
+"idPlayer": "34433077",
+"strPlayer": "Frederik Emmery Søgaard",
+"intTime": "53",
+"idTeam": "133899",
+"strComment": "NULL"
+},
+{
+"idEvent": "2492401",
+"strTimeline": "Goal",
+"strTimelineDetail": "Penalty",
+"strHome": "No",
+"idPlayer": "34220600",
+"strPlayer": "Kristian Malt Arnstad",
+"intTime": "55",
+"idTeam": "133899",
+"strComment": "NULL"
+},
+{
+"idEvent": "2492401",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "No",
+"idPlayer": "34172076",
+"strPlayer": "Frederik Tingager",
+"intTime": "75",
+"idTeam": "133899",
+"strComment": "NULL"
+},
+{
+"idEvent": "2492401",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34174559",
+"strPlayer": "Filip Jagiełło",
+"intTime": "95",
+"idTeam": "134010",
+"strComment": "NULL"
+},
+{
+"idEvent": "2492401",
+"strTimeline": "Card",
+"strTimelineDetail": "Yellow Card",
+"strHome": "Yes",
+"idPlayer": "34229332",
+"strPlayer": "Antoni Kozubal",
+"intTime": "40",
+"idTeam": "134010",
+"strComment": "Foul"
+}
+]
+},
+"2494045": {
+"e": {
+"id": "2494045",
+"lg": "4328",
+"s": "2026-2027",
+"t": "2026-09-20T13:00:00Z",
+"h": "133613",
+"a": "133603",
+"hn": "Manchester City",
+"an": "Sunderland",
+"hs": "5",
+"as": "3",
+"st": "FT",
+"r": "5",
+"sp": "Soccer",
+"pp": false,
+"src": "tsdb"
+},
+"timeline": [
+{
+"idEvent": "2494045",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34198448",
+"strPlayer": "Enzo Fernández",
+"intTime": "9",
+"idTeam": "133613",
+"strComment": "NULL"
+},
+{
+"idEvent": "2494045",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "No",
+"idPlayer": "34173230",
+"strPlayer": "Brian Brobbey",
+"intTime": "12",
+"idTeam": "133603",
+"strComment": "NULL"
+},
+{
+"idEvent": "2494045",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34172185",
+"strPlayer": "Rayan Cherki",
+"intTime": "29",
+"idTeam": "133613",
+"strComment": "NULL"
+},
+{
+"idEvent": "2494045",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "No",
+"idPlayer": "34173230",
+"strPlayer": "Brian Brobbey",
+"intTime": "33",
+"idTeam": "133603",
+"strComment": "NULL"
+},
+{
+"idEvent": "2494045",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34163719",
+"strPlayer": "Antoine Semenyo",
+"intTime": "43",
+"idTeam": "133613",
+"strComment": "NULL"
+},
+{
+"idEvent": "2494045",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34163719",
+"strPlayer": "Antoine Semenyo",
+"intTime": "57",
+"idTeam": "133613",
+"strComment": "NULL"
+},
+{
+"idEvent": "2494045",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "No",
+"idPlayer": "34173230",
+"strPlayer": "Brian Brobbey",
+"intTime": "59",
+"idTeam": "133603",
+"strComment": "NULL"
+},
+{
+"idEvent": "2494045",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34169116",
+"strPlayer": "Erling Haaland",
+"intTime": "81",
+"idTeam": "133613",
+"strComment": "NULL"
+},
+{
+"idEvent": "2494045",
+"strTimeline": "Var",
+"strTimelineDetail": "Goal confirmed",
+"strHome": "Yes",
+"idPlayer": "34169116",
+"strPlayer": "Erling Haaland",
+"intTime": "83",
+"idTeam": "133613",
+"strComment": "NULL"
+},
+{
+"idEvent": "2494045",
+"strTimeline": "Card",
+"strTimelineDetail": "Yellow Card",
+"strHome": "No",
+"idPlayer": "34301274",
+"strPlayer": "Dayann Methalie",
+"intTime": "8",
+"idTeam": "133603",
+"strComment": "Foul"
+}
+]
+},
+"2076260": {
+"e": {
+"id": "2076260",
+"lg": "4334",
+"s": "2024-2025",
+"t": "2024-09-20T18:45:00Z",
+"h": "133712",
+"a": "133717",
+"hn": "Nice",
+"an": "St Etienne",
+"hs": "8",
+"as": "0",
+"st": "FT",
+"r": "5",
+"sp": "Soccer",
+"pp": false,
+"src": "tsdb"
+},
+"timeline": [
+{
+"idEvent": "2076260",
+"strTimeline": "Goal",
+"strTimelineDetail": "Own Goal",
+"strHome": "Yes",
+"idPlayer": "34200491",
+"strPlayer": "Dylan Batubinsika",
+"intTime": "4",
+"idTeam": "133712",
+"strComment": ""
+},
+{
+"idEvent": "2076260",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34163677",
+"strPlayer": "Tanguy Ndombele",
+"intTime": "7",
+"idTeam": "133712",
+"strComment": ""
+},
+{
+"idEvent": "2076260",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34176886",
+"strPlayer": "Mohamed-Ali Cho",
+"intTime": "24",
+"idTeam": "133712",
+"strComment": ""
+},
+{
+"idEvent": "2076260",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34173644",
+"strPlayer": "Youssoufa Moukoko",
+"intTime": "26",
+"idTeam": "133712",
+"strComment": ""
+},
+{
+"idEvent": "2076260",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34194251",
+"strPlayer": "Evann Guessand",
+"intTime": "36",
+"idTeam": "133712",
+"strComment": ""
+},
+{
+"idEvent": "2076260",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34173644",
+"strPlayer": "Youssoufa Moukoko",
+"intTime": "39",
+"idTeam": "133712",
+"strComment": ""
+},
+{
+"idEvent": "2076260",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34173539",
+"strPlayer": "Sofiane Diop",
+"intTime": "75",
+"idTeam": "133712",
+"strComment": ""
+},
+{
+"idEvent": "2076260",
+"strTimeline": "Var",
+"strTimelineDetail": "Penalty confirmed",
+"strHome": "Yes",
+"idPlayer": "34192845",
+"strPlayer": "Youssouf Ndayishimiye",
+"intTime": "85",
+"idTeam": "133712",
+"strComment": ""
+},
+{
+"idEvent": "2076260",
+"strTimeline": "Goal",
+"strTimelineDetail": "Penalty",
+"strHome": "Yes",
+"idPlayer": "34164181",
+"strPlayer": "Pablo Rosario",
+"intTime": "86",
+"idTeam": "133712",
+"strComment": ""
+},
+{
+"idEvent": "2076260",
+"strTimeline": "Card",
+"strTimelineDetail": "Yellow Card",
+"strHome": "No",
+"idPlayer": "34215703",
+"strPlayer": "Pierre Ekwah",
+"intTime": "22",
+"idTeam": "133717",
+"strComment": ""
+}
+]
+},
+"1498272": {
+"e": {
+"id": "1498272",
+"lg": "4719",
+"s": "2022",
+"t": "2022-04-18T21:15:00Z",
+"h": "137828",
+"a": "138029",
+"hn": "Shabab Al-Ahli Dubai",
+"an": "Al-Gharafa",
+"hs": "8",
+"as": "2",
+"st": "FT",
+"r": "4",
+"sp": "Soccer",
+"pp": false,
+"src": "tsdb"
+},
+"timeline": []
+},
+"2283412": {
+"e": {
+"id": "2283412",
+"lg": "4344",
+"s": "2025-2026",
+"t": "2025-11-01T18:00:00Z",
+"h": "138864",
+"a": "140008",
+"hn": "Casa Pia",
+"an": "Estrela Amadora",
+"hs": "3",
+"as": "5",
+"st": "FT",
+"r": "10",
+"sp": "Soccer",
+"pp": false,
+"src": "tsdb"
+},
+"timeline": [
+{
+"idEvent": "2283412",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34222471",
+"strPlayer": "Cassiano Dias Moreira",
+"intTime": "34",
+"idTeam": "138864",
+"strComment": "NULL"
+},
+{
+"idEvent": "2283412",
+"strTimeline": "Goal",
+"strTimelineDetail": "Penalty",
+"strHome": "No",
+"idPlayer": "34419643",
+"strPlayer": "Sidny Cabral",
+"intTime": "45",
+"idTeam": "140008",
+"strComment": "NULL"
+},
+{
+"idEvent": "2283412",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34231193",
+"strPlayer": "Iyad M'Vourani Mohamed",
+"intTime": "48",
+"idTeam": "138864",
+"strComment": "NULL"
+},
+{
+"idEvent": "2283412",
+"strTimeline": "Goal",
+"strTimelineDetail": "Penalty",
+"strHome": "No",
+"idPlayer": "34419643",
+"strPlayer": "Sidny Cabral",
+"intTime": "65",
+"idTeam": "140008",
+"strComment": "NULL"
+},
+{
+"idEvent": "2283412",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "No",
+"idPlayer": "34419643",
+"strPlayer": "Sidny Cabral",
+"intTime": "82",
+"idTeam": "140008",
+"strComment": "NULL"
+},
+{
+"idEvent": "2283412",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "Yes",
+"idPlayer": "34145732",
+"strPlayer": "Jose Fonte",
+"intTime": "85",
+"idTeam": "138864",
+"strComment": "NULL"
+},
+{
+"idEvent": "2283412",
+"strTimeline": "Card",
+"strTimelineDetail": "Yellow Card",
+"strHome": "Yes",
+"idPlayer": "34202618",
+"strPlayer": "Patrick Sequeira",
+"intTime": "61",
+"idTeam": "138864",
+"strComment": "NULL"
+}
+]
+},
+"missed": {
+"e": {
+"id": "2579970",
+"lg": "4719",
+"s": "2026-2027",
+"t": "2026-11-23T16:00:00Z",
+"h": "141174",
+"a": "137721",
+"hn": "Al-Shamal",
+"an": "Al-Ahli",
+"hs": "3",
+"as": "2",
+"st": "FT",
+"r": "5",
+"sp": "Soccer",
+"pp": false,
+"src": "tsdb"
+},
+"timeline": [
+{
+"idEvent": "2579970",
+"strTimeline": "Goal",
+"strTimelineDetail": "Normal Goal",
+"strHome": "No",
+"idPlayer": "34202795",
+"strPlayer": "Firas Al-Buraikan",
+"intTime": "11",
+"idTeam": "137721",
+"strComment": "NULL"
+},
+{
+"idEvent": "2579970",
+"strTimeline": "Var",
+"strTimelineDetail": "Penalty confirmed",
+"strHome": "No",
+"idPlayer": "34177809",
+"strPlayer": "Wenderson Galeno",
+"intTime": "16",
+"idTeam": "137721",
+"strComment": "NULL"
+},
+{
+"idEvent": "2579970",
+"strTimeline": "Goal",
+"strTimelineDetail": "Missed Penalty",
+"strHome": "No",
+"idPlayer": "34157545",
+"strPlayer": "Ivan Toney",
+"intTime": "19",
+"idTeam": "137721",
+"strComment": "NULL"
+},
+{
+"idEvent": "2579970",
+"strTimeline": "subst",
+"strTimelineDetail": "Substitution 1",
+"strHome": "Yes",
+"idPlayer": "34161005",
+"strPlayer": "Pablo Marí",
+"intTime": "43",
+"idTeam": "141174",
+"strComment": "NULL"
+},
+{
+"idEvent": "2579970",
+"strTimeline": "subst",
+"strTimelineDetail": "Substitution 2",
+"strHome": "Yes",
+"idPlayer": "34183885",
+"strPlayer": "Mohamed Ali Ben Romdhane",
+"intTime": "56",
+"idTeam": "141174",
+"strComment": "NULL"
+}
+]
+}
+}

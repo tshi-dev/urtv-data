@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tests/publish_test.py
+      - run: python3 tests/football_goals_test.py
       - run: pip install cryptography
       - run: python3 tests/content_test.py
       - run: python3 tests/engine_def_test.py
