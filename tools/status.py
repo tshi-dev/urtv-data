@@ -26,6 +26,14 @@ WRITERS = {
 }
 
 
+# A markets run lives up to 5 h 40 and is a "good run" only at its end, so its files' own time counts too (markets/report.json moves with every fetch).
+LONG_RUNS = {"markets"}
+
+
+def newest(*times):
+    return max((t for t in times if t), default=None)
+
+
 def last_good(repo, wf, token):
     url = f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?status=success&per_page=1"
     req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "urtv-data-status",
@@ -55,7 +63,8 @@ def main():
         ok_at, ok_url = cache.get(wf, (None, None))
         late = False
         if max_h is not None:
-            late = ok_at is None or (now - dt.datetime.fromisoformat(ok_at.replace("Z", "+00:00"))).total_seconds() > max_h * 3600
+            seen = newest(ok_at, d.get("updated")) if name in LONG_RUNS else ok_at
+            late = seen is None or (now - dt.datetime.fromisoformat(seen.replace("Z", "+00:00"))).total_seconds() > max_h * 3600
         sets[name] = {"updated": d.get("updated"), "v": d.get("v"), "count": d.get("count"), "bytes": d.get("bytes"), "writer": wf,
                       "last_good_run": ok_at, "run": ok_url, "late_after_h": max_h, "late": late}
     status = {"v": 1, "updated": now.replace(microsecond=0).isoformat().replace("+00:00", "Z"), "late": sorted(k for k, s in sets.items() if s["late"]),
