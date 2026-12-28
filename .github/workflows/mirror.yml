@@ -1,0 +1,32 @@
+name: Mirror
+
+# The files of `data` copied to the branch `mirror`, every 3 hours (tools/mirror.py: one parentless commit, pushed only when a file changed,
+# never more than 16 times a day). Cloudflare Pages reads that branch by itself and serves it as https://data.urtv.tv, the address the apps ask
+# only when GitHub does not answer (docs/SERVING.md). No Cloudflare key here. By hand: "force" passes the 2 hours' rest between two pushes.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'also when the last push is less than 2 hours old'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '11 */3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/mirror.py ${{ inputs.force && '--force' || '' }}

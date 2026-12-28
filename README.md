@@ -9,6 +9,8 @@ workflows in `.github/workflows`.
   Small history, never rewritten.
 - **`data`**: the files the apps read, one parentless commit replaced by every writer (`docs/LAYOUT.md` says why), with `index.json` at its
   top listing every dataset with its `v`, `updated` and `sha256`.
+- **`mirror`**: a copy of `data` for Cloudflare Pages, the apps' second door (`docs/SERVING.md`).
+- **`timer/`** (on `main`): the small Cloudflare Worker that starts the workflows on time (`timer/README.md`).
 
 | doc | what |
 |---|---|

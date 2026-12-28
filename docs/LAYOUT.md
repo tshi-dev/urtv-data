@@ -44,6 +44,7 @@ concurrency group (as in UrTV) so two runs of the same writer never overlap:
 | `stations` | Stations |
 | `games` | Games data |
 | `seed` | Seed from UrTV |
+| `mirror` | Mirror (`data` copied to the branch `mirror`, docs/SERVING.md; it never writes `data`) |
 
 Nothing is pushed when no file changed (`index.json`'s times aside), and a dataset's `updated` in `index.json` moves only when its files do.
 

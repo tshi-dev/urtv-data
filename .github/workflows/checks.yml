@@ -16,6 +16,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 tests/publish_test.py
       - run: python3 tests/football_goals_test.py
+      - run: python3 tests/market_loop_test.py
+      - run: python3 tests/mirror_test.py
+      - run: node timer/test.mjs
       - run: pip install cryptography
       - run: python3 tests/content_test.py
       - run: python3 tests/engine_def_test.py

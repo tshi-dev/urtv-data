@@ -1,4 +1,6 @@
 name: Football
+# what this run does, for the list of runs and for timer/ (it does not start what is already running or done)
+run-name: Football ${{ github.event.schedule == '23 */6 * * *' && 'fixtures' || github.event.schedule == '41 2,5,8,11,14,17,20,23 * * *' && 'tournaments' || github.event.schedule == '*/15 * * * *' && 'live' || github.event.schedule == '41 3 * * 1' && 'clean-up' || inputs.mode || 'fixtures' }}
 
 # UrTV's league-fixtures.yml, the same tools and schedules, writing the data branch of this repository (docs/INVENTORY.md):
 # - fixtures: every 6 hours, each league's coming week and last day (football/leagues/<league>.json, report.json); 45-50 minutes at the free API's pace

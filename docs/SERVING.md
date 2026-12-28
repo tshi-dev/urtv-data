@@ -1,6 +1,6 @@
 # Serving
 
-Two addresses serve every file of the `data` branch:
+Two public addresses serve every file of the `data` branch:
 
 | | address | fresh |
 |---|---|---|
@@ -25,3 +25,15 @@ ever, but the data branch's commits are replaced and later collected, so the app
 The apps (UrTV 4.3.3 on) read GitHub raw only, `https://raw.githubusercontent.com/tshi-dev/urtv-data/data/` first and the old UrTV branch
 second (UrTV's `docs/DATA-HOST.md`, `DataHost.java` in both apps, `DATA_MAP` in the page). The old UrTV writers keep running for the apps
 already on TVs until the maintainer retires them (at least three months).
+
+## The second door: https://data.urtv.tv
+
+`https://data.urtv.tv/<path>` has the same files under the same paths, a copy at most a few hours old, for the apps to ask **only when GitHub does
+not answer** (no connection, a timeout, 403, 429, 5xx; never after a 404). `mirror.yml` (`tools/mirror.py`) copies `data` to the branch `mirror`
+every 3 hours: one parentless commit, pushed only when a file changed, at least 2 hours after the last push and never more than 16 times a day.
+Cloudflare Pages reads that branch by itself; there is no Cloudflare key in this repository. `updated.json` says when the copy was made.
+
+Cloudflare's free plan gives 500 builds a month for the whole account, 20,000 files and 25 MiB a file; `tools/mirror.py` stops with an error, and the
+old copy stays, above 18,000 files or 25 MiB. In the Pages project (the maintainer's, once): production branch `mirror`, no build command,
+output folder `/`, and **preview branches: none**. Without that last one every push to `data` (over a hundred on a market day) is a build, and the
+month's builds are gone in days.
