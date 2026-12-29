@@ -72,6 +72,7 @@ FX_EVERY_H = 20
 QUOTE_KEYS = ("p", "v", "c", "t", "vol", "yh", "yl")
 TOP_KEYS = ("updated", "quotes", "src")
 CLOSED_REFRESH_MIN = 55   # a closed exchange's last close is confirmed about hourly
+SETTLE_MIN = 25   # after a close, a stock is asked once more (tools/market_loop.sh stays that long: LOOP_TAIL)
 CLOSES_MAX = 30
 
 # These futures and crypto pairs are checked every run; Yahoo returns their latest available quote outside trading hours too.
@@ -111,11 +112,21 @@ def market_open(kind, now):
     return d.weekday() < 5 and 9 * 60 + 30 <= d.hour * 60 + d.minute < 16 * 60
 
 
+def settled(kind, now):
+    """When today's closing price is there: SETTLE_MIN after the close (Tadawul's closing auction and its trade at the close end at 15:20); None: not yet, or no session today."""
+    zone, days, h = ("Asia/Riyadh", (6, 0, 1, 2, 3), 15) if kind == "sa" else ("America/New_York", (0, 1, 2, 3, 4), 16)
+    d = now.astimezone(ZoneInfo(zone))
+    at = d.replace(hour=h, minute=0, second=0, microsecond=0) + datetime.timedelta(minutes=SETTLE_MIN)
+    return at if d.weekday() in days and d >= at else None
+
+
 def due(sym, kind, prev, now, everything=False):
     if everything or kind == "always" or market_open(kind, now):
         return True
     t = (prev.get(sym) or {}).get("t")
     try:
+        if t and settled(kind, now) and datetime.datetime.fromisoformat(t) < settled(kind, now):   # confirmed before the closing price was there
+            return True
         return not t or now - datetime.datetime.fromisoformat(t) >= datetime.timedelta(minutes=CLOSED_REFRESH_MIN)
     except ValueError:
         return True

@@ -1,6 +1,6 @@
 name: Markets
 
-# Every 5 minutes while an exchange is open: a run that started stays until the session ends (tools/market_loop.sh; at most 5 h 40, and up to
+# Every 5 minutes while an exchange is open: a run that started stays until 25 minutes after the close (tools/market_loop.sh; at most 5 h 40, and up to
 # 2 hours early it waits for the opening), and twice an hour otherwise (markets/). GitHub starts only some of the runs planned below, so the
 # crons are many: one that comes while another runs waits in the group and goes on after it. timer/ is the second, punctual starter.
 # The symbols are the page's (src/template.html of tshi-dev/UrTV at APP_REF). Only the fields the page reads; no key.

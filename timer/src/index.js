@@ -7,10 +7,11 @@ const MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
 // The same sessions as tools/market_loop.sh, in UTC: first day, last day (0 = Sunday), opening hour, closing hour.
 const SESSIONS = [[0, 4, 7, 12], [1, 5, 13, 21]];
 const EARLY = 20 * MIN;   // the start before an opening; the loop there waits for it
+const TAIL = 25 * MIN;    // after a close, for the closing prices: the loop's LOOP_TAIL
 
 export function marketsDue(now) {
   const d = new Date(now).getUTCDay(), t = now % DAY;
-  return SESSIONS.some(([a, b, open, close]) => d >= a && d <= b && t >= open * HOUR - EARLY && t < close * HOUR);
+  return SESSIONS.some(([a, b, open, close]) => d >= a && d <= b && t >= open * HOUR - EARLY && t < close * HOUR + TAIL);
 }
 
 // The work with a planned minute, the workflows' own crons: every `every` hours from hour `from`, at `minute`. `title` is the run-name that

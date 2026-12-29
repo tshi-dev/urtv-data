@@ -31,11 +31,14 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 // the clock
 const due = s => mod.marketsDue(at(s));
-check('markets: from 20 minutes before the opening to the close', !due('2026-12-27T06:20') && due('2026-12-27T06:40') && due('2026-12-27T07:00') && due('2026-12-27T11:40') && !due('2026-12-27T12:00'));
-check('markets: Sunday has no US session, Monday has', !due('2026-12-27T13:00') && !due('2026-12-28T12:20') && due('2026-12-28T12:40') && due('2026-12-28T20:40') && !due('2026-12-28T21:00'));
+check('markets: from 20 minutes before the opening to 25 minutes after the close', !due('2026-12-27T06:20') && due('2026-12-27T06:40') && due('2026-12-27T07:00') && due('2026-12-27T12:20') && !due('2026-12-27T12:40'));
+check('markets: Sunday has no US session, Monday has', !due('2026-12-27T13:00') && due('2026-12-28T12:20') && due('2026-12-28T12:40') && due('2026-12-28T21:20') && !due('2026-12-28T21:40'));
 check('markets: Friday only the US, Saturday nothing', !due('2027-01-01T08:00') && due('2027-01-01T13:00') && !due('2027-01-02T08:00') && !due('2027-01-02T14:00'));
 const loop = read('../tools/market_loop.sh').match(/^SESSIONS="([^"]+)"/m)[1].split('\n').map(l => l.split(' ').map(Number));
 check('the sessions are the ones of tools/market_loop.sh', same(loop, JSON.parse(read('src/index.js').match(/SESSIONS = (\[\[.*\]\]);/)[1])), loop);
+
+const sec = (f, re) => Number(read(f).match(re)[1]);
+check('the 25 minutes after a close are one number in the three places', sec('../tools/market_loop.sh', /LOOP_TAIL:-(\d+)/) === 1500 && sec('../.github/tools/market_prices.py', /^SETTLE_MIN = (\d+)/m) === 25 && sec('src/index.js', /TAIL = (\d+) \* MIN/) === 25);
 
 const plan = {};
 for (let m = 0; m < 24 * 60; m += 20) for (const j of mod.plannedDue(at('2026-12-26T00:00') + m * 60e3)) {

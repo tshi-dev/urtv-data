@@ -5,7 +5,7 @@ by GitHub's `workflow_dispatch`:
 
 | what | when (UTC) |
 |---|---|
-| `markets.yml` | from 20 minutes before an opening to the close (Tadawul 07:00-12:00 Sun-Thu, the US 13:00-21:00 Mon-Fri) |
+| `markets.yml` | from 20 minutes before an opening to 25 minutes after the close (Tadawul 07:00-12:00 Sun-Thu, the US 13:00-21:00 Mon-Fri) |
 | `football.yml`, mode `fixtures` | after 00:23, 06:23, 12:23, 18:23 (its cron), at :40 and once more at :00 |
 | `football.yml`, mode `tournaments` | after 02:41, 05:41, ... 23:41 (its cron), at :00 and once more at :20 |
 | `mirror.yml` | after 00:11, 03:11, ... 21:11 (its cron), at :40 and once more at :00 |
